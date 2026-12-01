@@ -1,0 +1,5 @@
+# OPCIONAL — só para comparação na pesquisa. Os pesos buffalo_l do InsightFace
+# são licenciados apenas para uso não comercial: nunca usar como padrão.
+# No Windows, exige Microsoft C++ Build Tools (ver README).
+-r requirements.txt
+insightface>=0.7.3
