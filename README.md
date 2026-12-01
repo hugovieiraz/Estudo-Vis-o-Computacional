@@ -2,7 +2,7 @@
 
 Protótipo acadêmico (Engenharia Elétrica, UFCG) que deve evoluir para produto. Uma câmera na entrada reconhece pelo rosto quem entra e registra a presença; outra câmera dentro da sala só conta quantas pessoas há. Tudo roda localmente num notebook só com CPU, sem nuvem.
 
-> **Estado atual: Etapa 0.** Só existe a estrutura do projeto, ainda sem funcionalidade. Veja as próximas etapas em [roteiro_mvp.md](roteiro_mvp.md).
+> **Estado atual: Etapa 1.** Reconhecimento de rostos ao vivo na webcam, com galeria no SQLite. Veja as próximas etapas em [roteiro_mvp.md](roteiro_mvp.md).
 
 ## Documentos
 
@@ -40,6 +40,21 @@ python -m pytest
 pip install -r requirements-pesquisa.txt
 ```
 No Windows, o `insightface` precisa do *Microsoft C++ Build Tools* (instale a carga "Desenvolvimento para desktop com C++" e rode o `pip` de novo).
+
+## Como rodar (Etapa 1)
+
+De dentro de `reconhecimento_sala/`, com o ambiente ativado:
+
+```bash
+python ferramentas/baixar_modelos.py   # só na primeira vez: YuNet + SFace (~39 MB) em modelos_baixados/
+python main.py                         # webcam 0; tecla q fecha
+python main.py --fonte video.mp4       # testar com um arquivo de vídeo
+```
+
+Cores na janela: **verde** = reconhecido (mostra o ID e a similaridade), **amarelo** = incerto (não faz nada),
+**azul** = rosto novo sendo confirmado ("novo?") ou acabou de virar `desconhecido_NNN`, **cinza** = rosto pequeno demais (longe).
+Um rosto só vira `desconhecido_NNN` depois de aparecer em 3 quadros analisados seguidos.
+A galeria fica em `dados/banco.db`; para começar do zero, apague esse arquivo.
 
 ## Estrutura
 
