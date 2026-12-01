@@ -1,0 +1,60 @@
+# Configuração do projeto reconhecimento_sala.
+# Todos os parâmetros ficam aqui; nenhum caminho ou valor fixo no código.
+
+cameras:
+  - {nome: entrada, papel: identificacao, fonte: 0}
+  - {nome: interna, papel: contagem, fonte: 0}   # na fase de teste a webcam faz os dois papéis
+  # depois: fonte: "rtsp://usuario:senha@192.168.0.50:554/stream1"
+
+caminhos:
+  banco: dados/banco.db
+  fotos_rostos: dados/rostos
+  modelos: modelos_baixados     # pesos baixados (fora do git)
+  logs: dados/logs
+
+reconhecimento:
+  modelo: sface            # sface (padrão, uso comercial ok) | buffalo_l (só pesquisa)
+  det_size: 640
+  quadros_por_segundo_analisados: 4
+  largura_minima_rosto_px: 80
+  # Limiares por modelo (similaridade de cosseno). São só ponto de partida:
+  # calibrar com ferramentas/calibrar.py. Ver DECISOES.md.
+  limiares:
+    sface:                 # documentação do OpenCV sugere ~0.363 para reconhecer
+      reconhece: 0.36      # >= reconhece
+      novo: 0.25           # < cria pessoa nova; entre novo e reconhece = incerto, ignora
+      atualiza: 0.50       # >= pode adicionar template novo
+      redundante: 0.90     # se já tem template com sim >= este valor, não adiciona
+    buffalo_l:
+      reconhece: 0.45
+      novo: 0.30
+      atualiza: 0.60
+      redundante: 0.90
+  max_templates_por_pessoa: 10
+  confirmacao_quadros: {necessarios: 3, janela: 5}
+  regiao_valida: null          # polígono [[x,y],...] da porta; fora dele é ignorado
+  linha_entrada: null          # {p1: [x,y], p2: [x,y], sentido_entrada: "p1->p2 à esquerda"}
+  cadastro_automatico: true    # false = só reconhece quem foi cadastrado manualmente
+  exclusao_desconhecidos_horas: 48
+
+presenca:
+  intervalo_anti_duplicacao_min: 60
+
+alertas:
+  dias_sem_entrar: 14
+  horario_rotina: "07:00"
+
+lotacao:
+  modelo: yolox_nano
+  intervalo_s: 60
+  quadros_por_amostra: 5       # salva a MEDIANA das contagens
+  confianca_minima: 0.5
+  regiao_interesse: null       # polígono opcional [[x,y],...]
+
+privacidade:
+  salvar_foto_rosto: true      # só o recorte pequeno do rosto, nunca vídeo
+  tamanho_foto_px: 112
+
+relogio:
+  modo: real                   # ou "simulado"
+  data_inicial_simulada: null

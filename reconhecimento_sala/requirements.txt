@@ -1,0 +1,10 @@
+# Python 3.11 (ver README). Só bibliotecas com licença que permite uso comercial.
+opencv-python>=4.9,<5        # captura, YuNet (FaceDetectorYN) e SFace (FaceRecognizerSF) — Apache-2.0
+numpy>=1.26,<3
+pandas>=2.1
+pyyaml>=6.0
+onnxruntime>=1.17            # YOLOX em ONNX, CPU — MIT
+streamlit>=1.32              # painel — Apache-2.0
+plotly>=5.18                 # gráficos — MIT
+psutil>=5.9                  # medição de CPU — BSD
+pytest>=8.0
