@@ -1,0 +1,32 @@
+# Dados locais (banco, fotos de rostos, logs) — nunca vão para o git
+dados/
+**/dados/
+
+# Modelos baixados
+modelos_baixados/
+**/modelos_baixados/
+*.onnx
+*.pth
+*.pt
+
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Vídeos (o projeto nunca salva vídeo)
+*.mp4
+*.avi
+*.mkv
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Configurações locais do Claude Code
+.claude/settings.local.json
